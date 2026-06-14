@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: tourism-postgres
+    environment:
+      POSTGRES_DB: tourism_db
+      POSTGRES_USER: tourism_user
+      POSTGRES_PASSWORD: tourism_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tourism_user"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  distance-service:
+    build: .
+    container_name: tourism-distance-service
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://tourism_user:tourism_pass@postgres:5432/tourism_db
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
