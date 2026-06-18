@@ -1,5 +1,2 @@
-<<<<<<< HEAD
-tourism-mapper-api/venv/
-=======
-/venv/
->>>>>>> 81d59335dfb3edd95648cb8414ca3316585c7a35
+mapper-api/venv/
+osrm/cambodia-latest.osm.pbf
